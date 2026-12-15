@@ -1,0 +1,486 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Housekeeping Jobs Portal</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f8fc;
+    color: #263238;
+}
+
+header {
+    background: #063b4a;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #ffd166;
+}
+
+.hero {
+    background: linear-gradient(90deg, #063b4aee, #087e8bcc),
+    url("https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=1400")
+    center/cover;
+    color: white;
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.hero h1 {
+    font-size: 43px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.btn {
+    display: inline-block;
+    background: #ffd166;
+    color: #063b4a;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #ffbd35;
+}
+
+section {
+    padding: 60px 7%;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.heading h2 {
+    color: #087e8b;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+/* Search */
+
+.search-box {
+    max-width: 850px;
+    margin: -35px auto 40px;
+    position: relative;
+    background: white;
+    padding: 20px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px #0002;
+}
+
+.search-box input,
+.search-box select {
+    flex: 1;
+    min-width: 150px;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+/* Jobs */
+
+.job-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+    gap: 22px;
+}
+
+.job-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px #0001;
+    border-left: 5px solid #087e8b;
+}
+
+.job-card h3 {
+    color: #087e8b;
+    margin-bottom: 12px;
+}
+
+.job-card p {
+    margin: 10px 0;
+    color: #555;
+}
+
+.job-card .btn {
+    margin-top: 15px;
+}
+
+/* Post Job */
+
+.post-section {
+    background: #e7f4f4;
+}
+
+.job-form {
+    background: white;
+    max-width: 650px;
+    padding: 30px;
+    margin: auto;
+    border-radius: 10px;
+}
+
+.job-form input,
+.job-form select,
+.job-form textarea {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.job-form textarea {
+    height: 100px;
+}
+
+/* Footer */
+
+footer {
+    background: #063b4a;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+@media(max-width:600px) {
+    .hero h1 {
+        font-size: 31px;
+    }
+
+    header {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    nav {
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🏨 Housekeeping Jobs</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#jobs">Find Jobs</a>
+        <a href="#post">Post Job</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+
+<div class="hero" id="home">
+    <h1>Find Your Housekeeping Job Today!</h1>
+
+    <p>
+        Connecting Housekeeping Professionals
+        with Appartments and villas.
+    </p>
+
+    <a href="#jobs" class="btn">Apply Jobs</a>
+</div>
+
+<!-- SEARCH -->
+
+<section id="jobs">
+
+    <div class="search-box">
+
+        <input type="text" id="keyword"
+        placeholder="Job title or keyword">
+
+        <input type="text" id="location"
+        placeholder="Enter city">
+
+        <select id="jobType">
+            <option value="">All Job Types</option>
+            <option>Full Time</option>
+            <option>Part Time</option>
+            <option>Contract</option>
+        </select>
+
+        <button class="btn" onclick="searchJobs()">
+            Search Jobs
+        </button>
+
+    </div>
+
+    <div class="heading">
+        <h2>Latest Housekeeping Vacancies</h2>
+        <p>Find the right opportunity for your career.</p>
+    </div>
+
+    <div class="job-container" id="jobList">
+
+        <div class="job-card" data-title="Housekeeping Staff"
+        data-location="Hyderabad" data-type="Full Time">
+            <h3>Housekeeping Staff</h3>
+            <p>🏢 Appartments / villas</p>
+            <p>📍 Hyderabad</p>
+            <p>💰 ₹20,000 - ₹30,000 / Month</p>
+            <p>⏰ Full Time for 8 hours</p>
+            <button class="btn" onclick="applyJob('Housekeeping Staff')">
+                Apply Now
+            </button>
+        </div>
+
+        <div class="job-card" data-title="Housekeeping Supervisor"
+        data-location="Bangalore" data-type="Full Time">
+            <h3>Housekeeping Staff</h3>
+            <p>🏢 Appartments / villas</p>
+            <p>📍 Hyderabad</p>
+            <p>💰 ₹32,000 - ₹40,000 / Month</p>
+            <p>⏰ Full Time for 10 hours</p>
+            <button class="btn" onclick="applyJob('Housekeeping Supervisor')">
+                Apply Now
+            </button>
+        </div>
+
+        <div class="job-card" data-title="Office Cleaner"
+        data-location="Chennai" data-type="Part Time">
+            <h3>Housekeeping Staff</h3>
+            <p>🏢 Appartments / Villas</p>
+            <p>📍 Hyderabad</p>
+            <p>💰 ₹40,000 - ₹50,000 / Month</p>
+            <p>⏰ Full Time for 12 hours</p>
+            <button class="btn" onclick="applyJob('Office Cleaner')">
+                Apply Now
+            </button>
+        </div>
+
+        <div class="job-card" data-title="Hospital Housekeeping"
+        data-location="Hyderabad" data-type="Full Time">
+            <h3>Housekeeping Staff</h3>
+            <p>🏥 Appartment / Villas</p>
+            <p>📍 Hyderabad</p>
+            <p>💰 ₹13,000 - ₹17,000 / Month</p>
+            <p>⏰ Part Time for 6 hours</p>
+            <button class="btn" onclick="applyJob('Hospital Housekeeping')">
+                Apply Now
+            </button>
+        </div>
+
+    </div>
+
+    <p id="noJobs" style="text-align:center;display:none;margin-top:25px;">
+        No matching jobs found.
+    </p>
+
+</section>
+
+<!-- POST JOB -->
+
+<section class="post-section" id="post">
+
+    <div class="heading">
+        <h2>Post a Housekeeping Vacancy</h2>
+        <p>Employers can advertise their job openings here.</p>
+    </div>
+
+    <form class="job-form" id="postForm">
+
+        <input type="text" id="company"
+        placeholder="Company / Hotel Name" required>
+
+        <input type="text" id="jobTitle"
+        placeholder="Job Title" required>
+
+        <input type="text" id="jobLocation"
+        placeholder="Job Location" required>
+
+        <input type="text" id="salary"
+        placeholder="Salary Per Month" required>
+
+        <select id="type" required>
+            <option value="">Select Job Type</option>
+            <option>Full Time</option>
+            <option>Part Time</option>
+            <option>Contract</option>
+        </select>
+
+        <textarea id="description"
+        placeholder="Job Description"></textarea>
+
+        <button type="submit" class="btn">
+            Post Vacancy
+        </button>
+
+    </form>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+    <div class="heading">
+        <h2>Contact Us</h2>
+        <p>For job advertisements and recruitment enquiries.</p>
+        <p>📞 Phone: +91 6301751288</p>
+        <p>✉ Email: reddy20202008@gmail.com</p>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Housekeeping Jobs Portal</p>
+    <p>Your Career, Our Connection!</p>
+</footer>
+
+<script>
+
+// SEARCH JOBS
+
+function searchJobs() {
+
+    let keyword = document.getElementById("keyword")
+    .value.toLowerCase();
+
+    let location = document.getElementById("location")
+    .value.toLowerCase();
+
+    let type = document.getElementById("jobType").value;
+
+    let cards = document.querySelectorAll(".job-card");
+    let count = 0;
+
+    cards.forEach(card => {
+
+        let title = card.dataset.title.toLowerCase();
+        let city = card.dataset.location.toLowerCase();
+        let jobType = card.dataset.type;
+
+        let match =
+        title.includes(keyword) &&
+        city.includes(location) &&
+        (!type || jobType === type);
+
+        card.style.display = match ? "block" : "none";
+
+        if(match) count++;
+
+    });
+
+    document.getElementById("noJobs").style.display =
+    count === 0 ? "block" : "none";
+}
+
+// APPLY JOB
+
+function applyJob(job) {
+
+    let message = "Hello, I am interested in applying for the " +
+    job + " vacancy. Please share the application details.";
+
+    let whatsappNumber = "91 6301751288";
+
+    let url = "https://wa.me/" + whatsappNumber +
+    "?text=" + encodeURIComponent(message);
+
+    window.open(url, "_blank");
+}
+
+// POST NEW JOB
+
+document.getElementById("postForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    let company = document.getElementById("company").value;
+    let title = document.getElementById("jobTitle").value;
+    let location = document.getElementById("jobLocation").value;
+    let salary = document.getElementById("salary").value;
+    let type = document.getElementById("type").value;
+
+    let card = document.createElement("div");
+
+    card.className = "job-card";
+    card.dataset.title = title;
+    card.dataset.location = location;
+    card.dataset.type = type;
+
+    let heading = document.createElement("h3");
+    heading.textContent = title;
+
+    let details = [
+        "🏢 " + company,
+        "📍 " + location,
+        "💰 " + salary,
+        "⏰ " + type
+    ];
+
+    card.appendChild(heading);
+
+    details.forEach(detail => {
+        let p = document.createElement("p");
+        p.textContent = detail;
+        card.appendChild(p);
+    });
+
+    let button = document.createElement("button");
+    button.className = "btn";
+    button.textContent = "Apply Now";
+    button.onclick = () => applyJob(title);
+
+    card.appendChild(button);
+
+    document.getElementById("jobList").prepend(card);
+
+    alert("Job vacancy added successfully!");
+
+    this.reset();
+
+});
+
+</script>
+
+</body>
+</html>
